@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多人乱战_多人乱战大乱斗_多人乱战竞技玩法</title>
+<meta name="description" content="多人乱战专题站，解析多人乱斗竞技的玩法机制、角色搭配、战术技巧与赛事资讯，带你了解多人乱战大乱斗的乐趣与节奏。">
+<meta name="keywords" content="多人乱战,多人乱战大乱斗,多人乱斗,多人竞技,乱斗玩法">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.duorenluanzhan.example.com/">
+<meta property="og:title" content="多人乱战_多人乱战大乱斗_多人乱战竞技玩法">
+<meta property="og:description" content="多人乱战专题站，解析多人乱斗竞技的玩法机制、角色搭配、战术技巧与赛事资讯。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#3b4cca;
+  --brand-2:#ff5f6d;
+  --accent:#00c2a8;
+  --ink:#1b1f3b;
+  --ink-soft:#4a5070;
+  --line:#e3e6f3;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(40,48,110,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand)}
+.logo .dot{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));font-size:.95rem;
+}
+.nav ul{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{
+  display:inline-block;padding:8px 12px;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#eef1ff;color:var(--brand);outline:none}
+.nav a:focus-visible{box-shadow:0 0 0 3px rgba(59,76,202,.28)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  border:none;cursor:pointer;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:600;
+  transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+  font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#5b6cff);color:#fff;box-shadow:0 8px 18px rgba(59,76,202,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(59,76,202,.34)}
+.btn-primary:focus-visible{outline:3px solid rgba(59,76,202,.35);outline-offset:2px}
+.burger{display:none;background:#eef1ff;border:none;border-radius:10px;padding:9px 11px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--brand);margin:4px 0;border-radius:2px;transition:.25s}
+.burger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(circle at 15% 20%,rgba(255,95,109,.55),transparent 55%),
+             radial-gradient(circle at 85% 0%,rgba(0,194,168,.45),transparent 50%),
+             linear-gradient(140deg,#1b1f3b,#2c3380 55%,#3b4cca);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.5;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:72px 0 84px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.16em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.22;letter-spacing:.5px;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:#ffe28a}
+.hero p{font-size:1.02rem;color:#dfe3ff;max-width:40em;margin-bottom:26px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.hero-tags span{
+  font-size:.84rem;padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-figure{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  background:#232a63;
+}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.8rem;color:#cfd5ff;padding:10px 14px;background:rgba(0,0,0,.18)}
+
+/* Section base */
+section{padding:72px 0}
+.section-head{max-width:720px;margin-bottom:38px}
+.section-kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:10px;
+}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;margin-bottom:12px}
+.section-head p{color:var(--ink-soft);font-size:.98rem}
+
+/* Stats */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{
+  text-align:center;padding:26px 16px;border-radius:var(--radius);
+  background:linear-gradient(180deg,#f8f9ff,#fff);border:1px solid var(--line);
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.75rem;color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+
+/* Feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:0 2px 8px rgba(40,48,110,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cdd4ff}
+.card-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  font-size:1.2rem;margin-bottom:16px;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#5b6cff);
+}
+.card:nth-child(2) .card-icon{background:linear-gradient(135deg,var(--brand-2),#ff9a62)}
+.card:nth-child(3) .card-icon{background:linear-gradient(135deg,var(--accent),#40ddc4)}
+.card h3{font-size:1.08rem;margin-bottom:10px}
+.card p{font-size:.93rem;color:var(--ink-soft)}
+
+/* Roles / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;
+  font-size:.9rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;
+  transition:.2s;
+}
+.chip:hover{border-color:#c3caf5;color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 8px 18px rgba(59,76,202,.24)}
+.chip:focus-visible{outline:3px solid rgba(59,76,202,.3);outline-offset:2px}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.role-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;
+}
+.role-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.role-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.role-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:8px}
+.role-tag{font-size:.76rem;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.role-body h3{font-size:1.05rem}
+.role-body p{font-size:.9rem;color:var(--ink-soft);flex:1}
+.role-meta{display:flex;gap:14px;font-size:.8rem;color:#858aa8;border-top:1px dashed var(--line);padding-top:12px}
+.hidden{display:none!important}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-soft);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);font-size:.94rem;
+}
+
+/* Tactics / timeline */
+.tactics{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tactic-list{display:grid;gap:22px}
+.tactic{
+  display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;
+  padding:24px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line);
+  transition:border-color .2s,box-shadow .2s;
+}
+.tactic:hover{border-color:#c9d0ff;box-shadow:var(--shadow)}
+.tactic-num{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  font-weight:800;font-size:1.1rem;color:var(--brand);background:#e9ecff;
+}
+.tactic h3{font-size:1.05rem;margin-bottom:6px}
+.tactic p{font-size:.93rem;color:var(--ink-soft)}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:26px}
+.news-main{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:box-shadow .2s;
+}
+.news-main:hover{box-shadow:var(--shadow)}
+.news-main img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.news-main-body{padding:26px}
+.news-main-body h3{font-size:1.2rem;margin:10px 0 10px}
+.news-main-body p{font-size:.93rem;color:var(--ink-soft)}
+.news-side{display:grid;gap:16px}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  transition:transform .2s,border-color .2s;
+}
+.news-item:hover{transform:translateX(4px);border-color:#c9d0ff}
+.news-item b{font-size:.96rem;display:block;margin-bottom:6px}
+.news-item span{font-size:.78rem;color:#858aa8}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:4px 12px;border-radius:999px;background:#eef1ff;color:var(--brand)}
+
+/* FAQ */
+.faq-wrap{max-width:860px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+.faq-item[open]{border-color:#c9d0ff}
+.faq-item summary{
+  cursor:pointer;padding:18px 22px;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";font-size:1.3rem;color:var(--brand);transition:transform .25s;line-height:1;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 22px 20px;color:var(--ink-soft);font-size:.93rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,#232a63,#3b4cca 60%,#5966ff);
+  color:#fff;border-radius:24px;padding:52px 44px;margin:0 auto;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:"";position:absolute;width:320px;height:320px;right:-90px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,95,109,.55),transparent 70%);
+}
+.cta-band h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin-bottom:12px;position:relative}
+.cta-band p{color:#dfe3ff;font-size:.96rem;position:relative}
+.cta-form{position:relative;display:flex;gap:12px;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:180px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.94rem;outline:none;
+}
+.cta-form input::placeholder{color:#c3c9ff}
+.cta-form input:focus{border-color:#ffe28a;background:rgba(255,255,255,.18)}
+
+/* Footer */
+.site-footer{background:#141833;color:#c9cee6;padding:56px 0 30px;margin-top:72px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:16px}
+.site-footer p,.site-footer li{font-size:.88rem;color:#9aa1c4;margin-bottom:9px}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid #262c50;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#7f87b0}
+
+/* Toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:#1b1f3b;color:#fff;padding:12px 22px;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(59,76,202,.36);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:#2c3aa8}
+.like-btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit;font-size:.9rem;
+  color:var(--ink-soft);transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn.liked{background:#ffeef0;border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn:focus-visible{outline:3px solid rgba(255,95,109,.28);outline-offset:2px}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:56px 0 64px}
+  .hero-figure{max-width:520px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .role-grid{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr;padding:40px 30px}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;box-shadow:0 16px 30px rgba(20,24,51,.08);
+  }
+  .nav.open{max-height:420px;overflow:auto}
+  .nav ul{flex-direction:column;gap:0;padding:10px 4vw 18px}
+  .nav a{display:block;padding:13px 12px;border-radius:10px}
+  .header-actions .btn-primary{display:none}
+  section{padding:52px 0}
+  .grid-3,.role-grid{grid-template-columns:1fr}
+  .tactic{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .cta-band{padding:32px 22px;border-radius:18px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-tags{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="dot">乱</span>多人乱战
+    </a>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">玩法总览</a></li>
+        <li><a href="#features">核心特色</a></li>
+        <li><a href="#roles">阵容图鉴</a></li>
+        <li><a href="#tactics">战术要点</a></li>
+        <li><a href="#news">乱战资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="#join">预约体验</a>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">MULTI BATTLE ARENA · 2026</span>
+        <h1 id="hero-title">多人乱战 <em>大乱斗竞技</em> 的乐趣，就在每一次混乱交锋里</h1>
+        <p>多人乱战并不是简单的人数叠加，而是节奏、方位与资源的持续博弈。当十余名玩家在同一片战场同时出手，谁能读懂混乱中的秩序，谁就能在最后三十秒扭转战局。这里汇集多人乱斗的玩法解析、阵容思路与赛场见闻。</p>
+        <div class="hero-tags">
+          <span>多阵营混战</span>
+          <span>三人小队协同</span>
+          <span>快节奏对局</span>
+          <span>随机事件战场</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#roles">查看阵容图鉴</a>
+          <a class="btn btn-ghost" href="#tactics">阅读战术要点</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=70" alt="多人乱战竞技现场，多名玩家同屏激烈交锋的战场画面" loading="eager" width="1000" height="750">
+        <figcaption>多人乱战现场：十余名玩家同时进入战场，节奏紧凑而充满变数。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="多人乱战数据概览">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal"><b>12 v 12</b><span>多阵营同场混战规模</span></div>
+        <div class="stat reveal"><b>6 分钟</b><span>单局平均战斗时长</span></div>
+        <div class="stat reveal"><b>28+</b><span>可搭配乱战角色</span></div>
+        <div class="stat reveal"><b>9 张</b><span>随机事件战场地图</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Overview</span>
+        <h2 id="intro-title">多人乱战是什么：一场关于秩序与混乱的对抗</h2>
+        <p>多人乱战以多人同场、多线交锋为核心，玩家需要在持续变化的战局里判断站位、争夺资源、把握时机。相比传统一对一竞技，多人乱斗更强调信息处理与临场决策，也让每一次开局都充满偶遇与反转。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">⚔</div>
+          <h3>阵营交错的对局结构</h3>
+          <p>多人乱战中，场上往往同时存在三方甚至更多阵营。你面对的既可能是正面前的强敌，也可能是侧翼突然切入的第三方。学会判断"谁是对手、谁是变量"，是多人乱斗入门后的第一课。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">◎</div>
+          <h3>节奏驱动的资源争夺</h3>
+          <p>战场中的中立资源点会在固定时间刷新，抢占资源往往比单纯追求击倒更划算。多人乱战的乐趣，正在于你要在输出、支援与占点之间不断切换优先级，任何一个选择都会改变局势走向。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h3>随机事件的战场变量</h3>
+          <p>部分战场会触发天气、机关或增援等随机事件，让多人乱战的走向更不可预测。熟悉地图事件规律的老玩家，常常能借助环境完成以少胜多的经典翻盘。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="features-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Core Features</span>
+        <h2 id="features-title">多人乱战的核心特色：让每一局都不一样</h2>
+        <p>一套成熟的多人乱战体系，需要在易上手与有深度之间取得平衡。以下四点，构成了多人乱斗玩法的基本骨架，也是玩家持续投入的原因。</p>
+      </div>
+      <div class="grid-3" style="grid-template-columns:repeat(2,1fr)">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">1</div>
+          <h3>低门槛的开局体验</h3>
+          <p>多人乱战不要求玩家先掌握复杂指令，基础攻击、位移与支援三个动作即可完成大部分操作。新手可以在首局就打出有效贡献，而进阶空间则留给愿意研究阵容与站位的玩家。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">2</div>
+          <h3>高密度的信息碰撞</h3>
+          <p>同屏人数越多，信息量越大。多人乱战中，你需要同时关注小地图、队友状态与资源倒计时。老练的玩家会主动简化信息，只保留与当前决策相关的三到五条线索。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">3</div>
+          <h3>可复盘的战术深度</h3>
+          <p>每一场多人乱斗结束后都可以回看关键交锋。为何被绕后、为何资源被抢、为何团战站位松散，这些问题都能在复盘中找到答案，也让多人乱战的成长路径更加清晰。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">4</div>
+          <h3>适合组队的社交氛围</h3>
+          <p>三人小队是多人乱战的常见单位。固定队能磨合出配合默契，而随机匹配则带来意外的化学反应。语音沟通、简单标记，足以让一支临时小队打出漂亮的联动。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles" aria-labelledby="roles-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Roster</span>
+        <h2 id="roles-title">多人乱战阵容图鉴：按定位挑选你的角色</h2>
+        <p>多人乱斗的阵容搭配讲究互补。以下角色按定位分类，点击标签可筛选。每个角色都附带一次多人乱战中的实战思路，方便快速上手。</p>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="角色定位筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="front" role="tab" aria-selected="false">前排冲击</button>
+        <button class="chip" data-filter="mid" role="tab" aria-selected="false">中距输出</button>
+        <button class="chip" data-filter="support" role="tab" aria-selected="false">支援控制</button>
+      </div>
+      <div class="role-grid" id="roleGrid">
+        <article class="role-card reveal" data-cat="front">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=70" alt="多人乱战前排角色在战场中央冲散对方阵型" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">前排冲击</span>
+            <h3>破阵者·岩</h3>
+            <p>以短距离突进和范围击退为核心，适合在多人乱战中率先打散对方阵型。开启冲锋时为队友创造切入窗口，但要注意脱离队伍过远会被集火。</p>
+            <div class="role-meta"><span>难度 ★★☆</span><span>定位 开团</span></div>
+          </div>
+        </article>
+        <article class="role-card reveal" data-cat="mid">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="多人乱战中距输出角色远程压制对手" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">中距输出</span>
+            <h3>游猎者·弦</h3>
+            <p>擅长在中距离持续消耗，是多人乱战中稳定的火力点。利用地形高低差可以扩大射界，但被近身时自保能力偏弱，需要队友掩护。</p>
+            <div class="role-meta"><span>难度 ★★★</span><span>定位 消耗</span></div>
+          </div>
+        </article>
+        <article class="role-card reveal" data-cat="support">
+          <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=700&q=70" alt="多人乱战支援角色为队友提供护盾与控制" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">支援控制</span>
+            <h3>守序者·澜</h3>
+            <p>提供护盾与减速场，是多人乱斗中调节节奏的关键。优秀的守序者不会只跟着队友跑，而是提前在必经之路布下控制区域，让对手寸步难行。</p>
+            <div class="role-meta"><span>难度 ★★★</span><span>定位 辅助</span></div>
+          </div>
+        </article>
+        <article class="role-card reveal" data-cat="front">
+          <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=700&q=70" alt="多人乱战重装角色举盾抵挡多方向攻击" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">前排冲击</span>
+            <h3>铁壁·桓</h3>
+            <p>可展开护盾吸收正面伤害，适合在多人乱战的狭窄地形中守住关键通道。铁壁的价值在于拖延，为后排争取输出与转移的时间。</p>
+            <div class="role-meta"><span>难度 ★★☆</span><span>定位 承伤</span></div>
+          </div>
+        </article>
+        <article class="role-card reveal" data-cat="mid">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=70" alt="多人乱战爆发输出角色在混战中释放技能" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">中距输出</span>
+            <h3>焰刃·灼</h3>
+            <p>以短时爆发见长，擅长在多人乱战中收割残局。进场时机比操作更重要，最好等对方控制技能交出后再切入，才能打出成吨伤害。</p>
+            <div class="role-meta"><span>难度 ★★★★</span><span>定位 收割</span></div>
+          </div>
+        </article>
+        <article class="role-card reveal" data-cat="support">
+          <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=700&q=70" alt="多人乱战侦察角色在战场边缘收集情报" loading="lazy" width="700" height="440">
+          <div class="role-body">
+            <span class="role-tag">支援控制</span>
+            <h3>游隼·影</h3>
+            <p>拥有短距位移与视野侦察能力，是多人乱战中难得的信息位。提前发现敌方集结方向，往往能让整支小队避开一次致命的围攻。</p>
+            <div class="role-meta"><span>难度 ★★★☆</span><span>定位 侦察</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip hidden" id="emptyTip">当前分类下暂无角色，试试切换到其他定位。</p>
+    </div>
+  </section>
+
+  <!-- TACTICS -->
+  <section id="tactics" class="tactics" aria-labelledby="tactics-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Tactics</span>
+        <h2 id="tactics-title">多人乱战术要点：在混乱中保持清醒的四条原则</h2>
+        <p>多人乱斗的胜负常在一念之间。与其追求高光操作，不如先把以下四条原则练成习惯，它们能显著提高你在混战中的存活与贡献。</p>
+      </div>
+      <div class="tactic-list">
+        <div class="tactic reveal">
+          <div class="tactic-num">01</div>
+          <div>
+            <h3>先定位，再出手</h3>
+            <p>多人乱战开始后的前十秒，不要急着攻击。先确认队友位置、敌方大致分布与最近资源点，再决定自己的行动路线。一个稳定的开场判断，胜过开局十分钟的盲目乱冲。</p>
+          </div>
+        </div>
+        <div class="tactic reveal">
+          <div class="tactic-num">02</div>
+          <div>
+            <h3>资源优先于击倒</h3>
+            <p>多人乱斗的计分往往与资源挂钩。除非能确保安全收割，否则优先保证资源点控制。很多对局的转折，就发生在某一方为了追击残血而丢掉关键资源的那一刻。</p>
+          </div>
+        </div>
+        <div class="tactic reveal">
+          <div class="tactic-num">03</div>
+          <div>
+            <h3>不要背对第三方</h3>
+            <p>多阵营混战最容易忽略侧翼。当你在正面缠斗时，记得用余光关注小地图上未标记的区域。多人乱战的经典失误，就是在一场本已占优的团战中被第三方从背后收走成果。</p>
+          </div>
+        </div>
+        <div class="tactic reveal">
+          <div class="tactic-num">04</div>
+          <div>
+            <h3>把撤退也当作战术</h3>
+            <p>多人乱战中，主动脱离战场重整阵型是高级技巧。尤其当队伍减员、资源被抢时，及时撤退能保留第二波反打的机会。恋战是多人乱斗里最昂贵的习惯。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Battle Report</span>
+        <h2 id="news-title">多人乱战资讯与赛场观察</h2>
+        <p>来自多人乱斗赛场的近期动态与社区观察，帮助你了解玩法走向和玩家关注点。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-main reveal">
+          <img src="https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?auto=format&fit=crop&w=1000&q=70" alt="多人乱战大型赛场，多支小队同场竞技" loading="lazy" width="1000" height="560">
+          <div class="news-main-body">
+            <span class="pill">赛事观察</span>
+            <h3>三方混战赛制亮相，多人乱战观赏性再上一个台阶</h3>
+            <p>在最新的多人乱战赛事中，三方混战赛制成为焦点。与两方对抗相比，三方同场让战局出现更多临时结盟与临阵倒戈，比赛节奏明显加快。观众反馈，选手在资源点附近的博弈成为最具看点的部分。</p>
+            <p style="margin-top:10px">值得注意的是，多支队伍开始尝试"延迟入场"战术：前两分钟主动让出中央资源，转而在边路积累状态，等待第三方与对手消耗后再精准切入。这套打法在多人乱斗赛场上已多次奏效，也引发了关于节奏控制的新讨论。</p>
+            <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+              <button class="like-btn" data-like aria-pressed="false">点赞 <span class="like-count">128</span></button>
+              <button class="like-btn" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+        <div class="news-side">
+          <article class="news-item reveal">
+            <b>多人乱斗地图轮换更新，两处中立资源位置微调</b>
+            <span>战场平衡 · 12 月 1 日</span>
+          </article>
+          <article class="news-item reveal">
+            <b>社区热议：多人乱战里该不该带纯辅助阵容</b>
+            <span>阵容讨论 · 11 月 28 日</span>
+          </article>
+          <article class="news-item reveal">
+            <b>新人上手多人乱战的三个常见误区</b>
+            <span>入门指南 · 11 月 24 日</span>
+          </article>
+          <article class="news-item reveal">
+            <b>本地多人乱战友谊赛报名开启，周末开打</b>
+            <span>线下活动 · 11 月 20 日</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head reveal" style="margin:0 auto 38px;text-align:center">
+        <span class="section-kicker">FAQ</span>
+        <h2 id="faq-title">多人乱战常见问题</h2>
+        <p style="margin-top:8px">关于多人乱斗的规则、节奏与上手方式，这里整理了几个高频疑问。</p>
+      </div>
+      <div class="faq-wrap">
+        <details class="faq-item reveal" open>
+          <summary>多人乱战和团队竞技有什么区别？</summary>
+          <p>多人乱战强调多阵营同场，场上对手不止一方，战局更容易出现临时变化；团队竞技通常是明确的两方对抗，目标更集中。多人乱斗更考验信息处理与临场取舍。</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>新手参加多人乱战，应该先练什么？</summary>
+          <p>优先练习站位与撤退判断。多人乱斗里存活时间越长，贡献自然越高。熟悉一张地图的资源刷新与通道结构，往往比练习多个角色更有效。</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>多人乱战里辅助角色会不会太弱？</summary>
+          <p>不会。多人乱斗中局势变化快，控制和护盾能显著降低队伍失误率。关键是要主动预判，而不是被动跟随，辅助的节奏感往往决定团战胜负。</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>单局时间大概多久，适合碎片时间吗？</summary>
+          <p>多数多人乱战对局在六分钟左右，节奏紧凑，适合碎片时间体验。若进行多局连战，建议每两三局稍作休息，避免判断力下降影响发挥。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN CTA -->
+  <section id="join" aria-labelledby="join-title" style="padding-top:56px">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 id="join-title">加入多人乱战，从第一场混乱交锋开始</h2>
+          <p>留下邮箱，获取多人乱斗的新手阵容建议、赛场资讯与线下活动提醒。我们会控制频率，只发送真正有用的内容。</p>
+        </div>
+        <form class="cta-form" id="joinForm" novalidate>
+          <label for="emailInput" class="hidden" style="display:none">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="请输入常用邮箱" aria-label="邮箱地址" required>
+          <button type="submit" class="btn btn-primary">提交预约</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>多人乱战</h4>
+        <p>专注多人乱斗与大乱斗竞技的内容站点，提供玩法解析、阵容思路与赛场观察，帮助玩家在混乱中找到自己的节奏。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#intro">玩法总览</a></li>
+          <li><a href="#features">核心特色</a></li>
+          <li><a href="#roles">阵容图鉴</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>深入阅读</h4>
+        <ul>
+          <li><a href="#tactics">战术要点</a></li>
+          <li><a href="#news">乱战资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#join">预约体验</a></li>
+          <li><a href="#roles">挑选阵容</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 多人乱战 · 保留所有权利</span>
+      <span>多人乱斗 · 大乱斗竞技 · 战场观察</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('siteNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Role filter */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#roleGrid .role-card');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('active');
+        c.setAttribute('aria-selected','false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.classList.toggle('hidden', !match);
+        if(match) visible++;
+      });
+      emptyTip.classList.toggle('hidden', visible > 0);
+    });
+  });
+
+  /* Like buttons */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* Copy link */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* Join form */
+  var form = document.getElementById('joinForm');
+  var emailInput = document.getElementById('emailInput');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = emailInput.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      showToast('请输入有效的邮箱地址');
+      emailInput.focus();
+      return;
+    }
+    showToast('预约成功，我们会尽快与你联系');
+    emailInput.value = '';
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "多人乱战",
+      "url": "https://www.duorenluanzhan.example.com/",
+      "description": "多人乱战专题站，解析多人乱斗竞技的玩法机制、角色搭配、战术技巧与赛事资讯。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "多人乱战",
+      "url": "https://www.duorenluanzhan.example.com/",
+      "description": "专注多人乱斗与大乱斗竞技的内容站点。",
+      "foundingDate": "2026-12-03"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "多人乱战和团队竞技有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多人乱战强调多阵营同场，场上对手不止一方，战局更容易出现临时变化；团队竞技通常是明确的两方对抗，目标更集中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "新手参加多人乱战应该先练什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先练习站位与撤退判断，熟悉一张地图的资源刷新与通道结构。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多人乱战里辅助角色会不会太弱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。多人乱斗中控制与护盾能显著降低队伍失误率，辅助的节奏感往往决定团战胜负。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
